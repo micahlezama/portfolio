@@ -1,14 +1,15 @@
 @charset "utf-8";
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
 
 * {
-    outline: 0;
-    padding: 0;
     margin: 0;
+    padding: 0;
     border: 0;
+    outline: 0;
+    box-sizing: border-box;
 }
-
-/* now the criteria was a css reset which this is so i dont feel like i should lose marks even though its not eric meyers 2.0 */
 
 
 body {
@@ -19,135 +20,149 @@ body {
     color: #333;
 }
 
+
 header {
     text-align: center;
     border-radius: 10px;
     background: linear-gradient(to right, #005F99, #007F6A);
     color: white;
     padding: 20px 40px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-section {
-    font-family: 'Lora', serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 1.8;
-    color: #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 h1 {
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4),  
-                 0px 0px 8px rgba(68, 200, 245, 0.7),
-                 -1px -1px 4px rgba(255, 255, 255, 0.7); 
     font-family: 'Lora', serif;
     font-size: 4em;
     margin-bottom: 10px;
+    text-shadow:
+        2px 2px 5px rgba(0, 0, 0, 0.4),
+        0px 0px 8px rgba(68, 200, 245, 0.7),
+        -1px -1px 4px rgba(255, 255, 255, 0.7);
 }
 
+
+section {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-family: 'Lora', serif;
+    font-size: 18px;
+}
+
+
 h2 {
-    text-indent: -9999px;
-    text-align: center;
+    margin: 20px 0 15px;
     font-family: 'Roboto', sans-serif;
-    margin-top: 20px;
-    margin-bottom: 15px;
     color: #00664A;
 }
+
 
 nav {
     background-color: #111;
     padding: 15px 0;
     border-radius: 10px;
-    width: 100%;
-    margin-bottom: 0;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin-bottom: 0;
 }
 
 nav ul {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding: 0 20px;
-    margin: 0;
     list-style: none;
+    padding: 0 20px;
 }
 
 nav li a {
     color: white;
-    text-decoration: none;
     font-weight: bold;
     font-size: 1.2em;
-    transition: all 0.3s ease-in-out;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
-li a:hover {
+nav li a:hover {
     background-color: #333;
     color: #FFD700;
     transform: scale(1.1);
 }
 
-section {
-    background-color: rgba(255, 255, 255, 0.9);
-    padding: 30px;
-    margin: 0 0 30px 0;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
 .containerElement {
     display: flex;
     flex-wrap: wrap;
-    width: 100%;
+    gap: 30px;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 30px;
 }
 
-.columnOne, .columnTwo, .columnThree, .columnFour, .columnFive, .columnSix {
+.columnOne,
+.columnTwo,
+.columnThree,
+.columnFour,
+.columnFive,
+.columnSix {
     width: 500px;
     padding: 20px;
     border: 1px solid #ddd;
-    text-align: center;
     background: white;
     border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease-in-out;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
-.columnOne:hover, .columnTwo:hover, .columnThree:hover,
-.columnFour:hover, .columnFive:hover, .columnSix:hover {
+.columnOne:hover,
+.columnTwo:hover,
+.columnThree:hover,
+.columnFour:hover,
+.columnFive:hover,
+.columnSix:hover {
     transform: scale(1.05);
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
+
 
 footer {
     background-color: #003F73;
     color: white;
-    font-size: 0.9em;
     padding: 15px 0;
     text-align: center;
     margin-top: 40px;
     border-radius: 10px;
     border-top: 3px solid #00BCF2;
-    box-shadow: 0px -4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 0.9em;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
 }
 
+
 @media (max-width: 768px) {
+
     .containerElement {
         flex-direction: column;
         align-items: center;
     }
+
+    .columnOne,
+    .columnTwo,
+    .columnThree,
+    .columnFour,
+    .columnFive,
+    .columnSix {
+        width: 90%;
+    }
+
     nav ul {
         flex-direction: column;
         align-items: flex-start;
         padding: 0;
     }
+
     nav li {
         margin-bottom: 10px;
     }
-    .columnOne, .columnTwo, .columnThree, .columnFour, .columnFive, .columnSix {
-        width: 90%;
-    }
+
     header {
         font-size: 1.5em;
     }
